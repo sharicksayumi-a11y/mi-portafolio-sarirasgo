@@ -1,0 +1,351 @@
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background:#e9a2b2;
+  color:#fff;
+  line-height:1.5;
+}
+
+/* VARIABLES */
+:root{
+  --rosa:#ff2f63;
+  --rosa-claro:#e79cab;
+  --verde:#9af03f;
+  --blanco:#fff;
+  --sombra:0 8px 20px rgba(0,0,0,.15);
+  --radio:24px;
+  --trans:0.3s ease;
+}
+
+/* CONTENEDOR GENERAL */
+.container{
+  width:90%;
+  max-width:1400px;
+  margin:auto;
+}
+
+/* NAVBAR */
+header{
+  background:var(--rosa);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:1.6rem;
+  font-weight:700;
+}
+
+.menu{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.menu a{
+  text-decoration:none;
+  color:var(--blanco);
+  font-weight:600;
+  transition:var(--trans);
+}
+
+.menu a:hover{
+  color:var(--verde);
+  transform:translateY(-2px);
+}
+
+/* HERO */
+.hero{
+  background:url("img/fondo.webp") center/cover no-repeat;
+  text-align:center;
+  padding:80px 20px;
+  border-bottom-left-radius:60px;
+  border-bottom-right-radius:60px;
+}
+
+.hero img{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  border:8px solid var(--verde);
+  box-shadow:var(--sombra);
+}
+
+.hero h1{
+  margin-top:20px;
+  font-size:3rem;
+}
+
+.hero p{
+  color:var(--verde);
+  font-weight:600;
+}
+
+/* SECCIONES */
+section{
+  padding:60px 0;
+}
+
+.titulo{
+  font-size:2rem;
+  color:var(--verde);
+  margin-bottom:25px;
+  text-align:center;
+}
+
+/* SOBRE MI */
+.about-box{
+  background:var(--verde);
+  color:#fff;
+  padding:25px;
+  border-radius:var(--radio);
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.about-box img{
+  width:90px;
+  border-radius:18px;
+}
+
+.about-box p{
+  font-size:1rem;
+}
+
+/* PROYECTOS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.card{
+  background:var(--rosa);
+  padding:20px;
+  border-radius:40px;
+  text-align:center;
+  box-shadow:var(--sombra);
+  transition:var(--trans);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:15px;
+}
+
+/* FEEDBACK VISUAL */
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.card h3{
+  font-size:1rem;
+  margin-bottom:10px;
+}
+
+/* HABILIDADES */
+.skills{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.skill{
+  width:100px;
+  height:100px;
+  background:#222;
+  border-radius:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:1rem;
+  text-align:center;
+  padding:15px;
+  transition:var(--trans);
+}
+
+.skill:hover{
+  background:var(--verde);
+  color:#111;
+  transform:rotate(5deg) scale(1.08);
+}
+
+/* CONTACTO */
+.contact{
+  text-align:center;
+}
+
+.contact form{
+  display:grid;
+  gap:15px;
+  max-width:600px;
+  margin:0 auto 25px;
+}
+
+.contact label{
+  text-align:left;
+  display:block;
+  font-weight:600;
+}
+
+.contact input,
+.contact textarea{
+  width:100%;
+  padding:12px 15px;
+  border-radius:16px;
+  border:none;
+  outline:none;
+}
+
+.contact button{
+  background:var(--rosa);
+  color:var(--blanco);
+  padding:15px 25px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  transition:var(--trans);
+}
+
+.contact button:hover{
+  background:var(--blanco);
+  color:#111;
+}
+
+.contact a{
+  display:block;
+  color:#fff;
+  margin:10px 0;
+  text-decoration:none;
+  transition:var(--trans);
+}
+
+.contact a:hover{
+  color:var(--verde);
+}
+
+footer{
+  padding-bottom:60px;
+}
+
+/* =====================================================
+   MEDIA QUERIES
+===================================================== */
+
+/* iPhone */
+@media (max-width: 767px){
+
+  .menu{
+    display:none;
+  }
+
+  .hero{
+    padding:50px 15px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .about-box{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .card img{
+    height:180px;
+  }
+
+  .skills{
+    gap:12px;
+  }
+
+  .skill{
+    width:80px;
+    height:80px;
+  }
+}
+
+/* iPad */
+@media (min-width:768px) and (max-width:1024px){
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+  }
+
+  .about-box{
+    flex-direction:row;
+  }
+
+  .menu{
+    gap:18px;
+  }
+}
+
+/* MacBook */
+@media (min-width:1025px){
+
+  .hero{
+    padding:100px 20px;
+  }
+
+  .hero h1{
+    font-size:3.5rem;
+  }
+
+  .grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* =====================================================
+   OPTIMIZACIÓN DE IMÁGENES
+===================================================== */
+
+/*
+Usar HTML así:
+
+<picture>
+  <source srcset="img/proyecto.avif" type="image/avif">
+  <source srcset="img/proyecto.webp" type="image/webp">
+  <img src="img/proyecto.jpg" loading="lazy" alt="Proyecto">
+</picture>
+
+Beneficios:
+- WebP / AVIF pesan menos
+- loading="lazy" mejora carga
+- responsive images
+*/
